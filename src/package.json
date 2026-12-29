@@ -1,0 +1,1 @@
+{"name":"2953-bytes","private":true,"type":"module","scripts":{"build":"node make.mjs","test":"node test.mjs"},"dependencies":{"@fontsource/atkinson-hyperlegible-mono":"^5","esbuild":"*","zxing-wasm":"3.1.9"}}

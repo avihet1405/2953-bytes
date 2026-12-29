@@ -1,0 +1,10 @@
+import fs from'fs';import{buildSync}from'esbuild';import{encode}from'./qr.js';
+const L=fs.readFileSync('copy1.txt','utf8').trimEnd().split('\n');
+const js=buildSync({entryPoints:['main.js'],bundle:true,minify:true,format:'esm',write:false,define:{__COPY1__:JSON.stringify(L)}}).outputFiles[0].text;
+const F=w=>`@font-face{font-family:AHM;font-weight:${w};font-display:swap;src:url(data:font/woff2;base64,${fs.readFileSync(`node_modules/@fontsource/atkinson-hyperlegible-mono/files/atkinson-hyperlegible-mono-latin-${w}-normal.woff2`).toString('base64')}) format('woff2')}`;
+fs.mkdirSync('../docs',{recursive:true});
+const h=fs.readFileSync('page.html','utf8').replace('/*FONT*/',()=>[400,700,800].map(F).join('')).replace('/*JS*/',()=>js.replace(/<\/script/g,'<\\/script'));
+fs.writeFileSync('../docs/index.html',h);
+fs.copyFileSync('node_modules/zxing-wasm/dist/reader/zxing_reader.wasm','../docs/zxing_reader.wasm');
+fs.writeFileSync('../docs/sw.js',`const V='b2953-${h.length}';self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(['./','zxing_reader.wasm'])));self.skipWaiting()});self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('b2953-')&&x!=V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));self.addEventListener('fetch',e=>{if(e.request.method=='GET')e.respondWith(caches.match(e.request.mode=='navigate'?'./':e.request).then(r=>r||fetch(e.request)))});`);
+console.log('built',(h.length/1024|0)+' KB');
