@@ -22,7 +22,7 @@ In 63 simulated photos (tilt, blur, noise, uneven light, 2.5 to 8 pixels per box
 ## Notes
 
 - Nothing is sent anywhere. Your copy stays in your browser.
-- An English letter costs one byte. A Chinese character or a Gujarati letter costs three.
+- "Fill every pot while the tap still runs." costs 40 bytes in English, 39 in Chinese and 99 in Gujarati.
 - Copy 1 is a beginning, not official advice. Follow local emergency services when you can reach them.
 
 `src/` holds the source: `npm install && npm test && npm run build`. The QR encoder (`qr.js`) is written for this piece, because it has to remember which square belongs to which line.
